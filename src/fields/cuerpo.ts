@@ -1,5 +1,4 @@
 import { convertHTMLToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
-import { JSDOM } from 'jsdom'
 import type { FieldHook, RichTextField } from 'payload'
 
 type LexicalNode = {
@@ -29,6 +28,7 @@ const htmlToLexical: FieldHook = async ({ value, req }) => {
   if (typeof value !== 'string') return value
   const html = value.replace(/<img\b[^>]*>/gi, '').trim()
   if (!html) return null
+  const { JSDOM } = await import('jsdom')
   const editorConfig = await editorConfigFactory.default({ config: req.payload.config })
   return convertHTMLToLexical({ editorConfig, html, JSDOM })
 }
