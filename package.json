@@ -26,6 +26,7 @@
     "@payloadcms/plugin-redirects": "3.94.0",
     "@payloadcms/plugin-seo": "3.94.0",
     "@payloadcms/richtext-lexical": "3.94.0",
+    "@payloadcms/storage-vercel-blob": "3.94.0",
     "@payloadcms/translations": "3.94.0",
     "@payloadcms/ui": "3.94.0",
     "cross-env": "^7.0.3",

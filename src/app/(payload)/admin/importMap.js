@@ -23,6 +23,7 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { SlugAutofill as SlugAutofill_c8bb43ecf0da386658250fdd3172a703 } from '@/fields/SlugAutofill'
 import { FotoGuardada as FotoGuardada_eeae1c97dba15b3bee37f501735c7044 } from '@/fields/FotoGuardada'
+import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_a5f0e4c8b7d14a2e9c6f1b3d8e7a0c54 } from '@payloadcms/storage-vercel-blob/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -52,5 +53,6 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/fields/SlugAutofill#SlugAutofill": SlugAutofill_c8bb43ecf0da386658250fdd3172a703,
   "@/fields/FotoGuardada#FotoGuardada": FotoGuardada_eeae1c97dba15b3bee37f501735c7044,
+  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_a5f0e4c8b7d14a2e9c6f1b3d8e7a0c54,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

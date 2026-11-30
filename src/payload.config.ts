@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { es } from '@payloadcms/translations/languages/es'
@@ -70,6 +71,17 @@ export default buildConfig({
         labels: { singular: 'Redirección', plural: 'Redirecciones' },
         admin: { group: 'Ajustes' },
       },
+    }),
+    // Sin este almacén Vercel no conserva las fotos: el disco del servidor se borra en cada despliegue.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      alwaysInsertFields: true,
+      collections: {
+        imagenes: true,
+        documentos: true,
+      },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      clientUploads: true,
     }),
   ],
 })
