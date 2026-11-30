@@ -70,8 +70,8 @@ export default buildConfig({
     disableCreateDatabase: true,
     pool: {
       connectionString,
-      // El pooler en modo sesión admite 15 clientes. Hay 3 procesos generando páginas.
-      ...(process.env.VERCEL ? { max: 3 } : {}),
+      // El pooler en modo sesión admite 15 clientes. En el build hay 3 procesos a la vez.
+      ...(process.env.VERCEL ? { max: process.env.NEXT_PHASE === 'phase-production-build' ? 1 : 2 } : {}),
       // Supabase exige SSL. El certificado del pooler no siempre encaja con la cadena por defecto de Node.
       ...(usesSupabase ? { ssl: { rejectUnauthorized: false } } : {}),
     },
