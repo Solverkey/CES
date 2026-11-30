@@ -21,18 +21,31 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const SITE_NAME = 'CES La Rioja'
-const configuredUrl = process.env.NEXT_PUBLIC_SERVER_URL || ''
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || ''
+const configuredUrl = process.env.NEXT_PUBLIC_SERVER_URL || (vercelHost ? `https://${vercelHost}` : '')
 // En local la dirección lleva un puerto fijo y las fotos no cargan si el panel usa otro.
 const serverUrl = /localhost|127\.0\.0\.1/.test(configuredUrl) ? '' : configuredUrl
 const connectionString = process.env.DATABASE_URL || ''
 const usesSupabase = /supabase\.(co|com)/.test(connectionString)
 
+function httpsOrigin(host: string | undefined) {
+  if (!host) return ''
+  return host.startsWith('http') ? host.replace(/\/$/, '') : `https://${host}`
+}
+
 const localOrigins = ['http://localhost:3000', 'http://localhost:3001', 'http://127.0.0.1:3000', 'http://127.0.0.1:3001']
+// Sin el dominio publicado, el panel abre pero guardar una foto se rechaza.
+const siteOrigins = [
+  'https://ces-chi.vercel.app',
+  httpsOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL),
+  httpsOrigin(process.env.VERCEL_URL),
+  httpsOrigin(process.env.VERCEL_BRANCH_URL),
+]
 
 export default buildConfig({
   serverURL: serverUrl,
   // La cookie de sesión se rechaza si el origen no está en esta lista. El panel local usa el 3001.
-  csrf: [...new Set([serverUrl, ...localOrigins].filter(Boolean))],
+  csrf: [...new Set([serverUrl, ...siteOrigins, ...localOrigins].filter(Boolean))],
   admin: {
     user: Users.slug,
     meta: { titleSuffix: ` · ${SITE_NAME}` },
