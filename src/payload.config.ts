@@ -68,10 +68,15 @@ export default buildConfig({
   db: postgresAdapter({
     // En Supabase la base ya existe y el usuario no puede crear otra.
     disableCreateDatabase: true,
+    // En local no se cambia la base al arrancar: la pregunta interactiva cierra el servidor.
+    push: false,
     pool: {
       connectionString,
-      // El pooler en modo sesión admite 15 clientes. Si se quedan abiertas, la foto deja de cargar.
-      max: process.env.NEXT_PHASE === 'phase-production-build' ? 3 : process.env.VERCEL ? 1 : 2,
+      // El pooler en modo sesión admite 15 clientes. Payload se queda con una
+      // conexión abierta al arrancar: con máximo 1 la consulta no tiene hueco y
+      // la página no responde. En local el máximo es 2 y por eso sí carga.
+      max: process.env.NEXT_PHASE === 'phase-production-build' ? 3 : 2,
+      connectionTimeoutMillis: 8000,
       idleTimeoutMillis: 5000,
       allowExitOnIdle: true,
       // Supabase exige SSL. El certificado del pooler no siempre encaja con la cadena por defecto de Node.
